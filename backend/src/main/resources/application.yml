@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: csoms-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/csoms_db?useSSL=false&serverTimezone=UTC&createDatabaseIfNotExist=true
+    username: root
+    password: 30063008
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  sql:
+    init:
+      mode: always
+
+app:
+  security:
+    jwt:
+      secret: change-me-in-production-please-change-this-secret-key
+      expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+
+server:
+  port: 8080
